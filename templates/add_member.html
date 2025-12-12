@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{{ 'Edit Member' if member else 'Add Member' }}</h2>
+
+<div class="card">
+  <div class="card-body">
+    <form method="post">
+      <label>Name:
+        <input type="text" name="name" required
+               value="{{ member['NAME'] if member else '' }}">
+      </label><br><br>
+
+      <label>Join Date (YYYY-MM-DD):
+        <input type="text" name="join_date" required
+               value="{{ member['JOINDATE'] if member else '' }}">
+      </label><br><br>
+
+      <label>Type:
+        <select name="mtype">
+          {% set current_type = member['MTYPE'] if member else '' %}
+          <option value="faculty"     {% if current_type=='faculty' %}selected{% endif %}>Faculty</option>
+          <option value="student"     {% if current_type=='student' %}selected{% endif %}>Student</option>
+          <option value="collaborator"{% if current_type=='collaborator' %}selected{% endif %}>Collaborator</option>
+        </select>
+      </label><br><br>
+
+      <label>Mentor:
+        <select name="mentor">
+          <option value="">-- None --</option>
+          {% for m in mentors %}
+            {% if not member or m['MID'] != member['MID'] %}
+              <option value="{{ m['MID'] }}"
+                {% if member and member['MENTOR'] == m['MID'] %}selected{% endif %}>
+                {{ m['NAME'] }} (MID {{ m['MID'] }})
+              </option>
+            {% endif %}
+          {% endfor %}
+        </select>
+      </label><br><br>
+
+      <button class="btn primary" type="submit">Save</button>
+      <a class="btn outline" href="{{ url_for('members') }}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Projects</h2>
+
+<div class="card">
+  <div class="card-header">
+    <h3>All Projects</h3>
+    <a class="btn primary" href="{{ url_for('add_or_edit_project') }}">Add Project</a>
+  </div>
+  <div class="card-body">
+    {% if edit_project %}
+      <h4>Edit Project PID {{ edit_project["PID"] }}</h4>
+    {% endif %}
+
+    {% if faculty %}
+    <form method="post"
+          action="{{ url_for('add_or_edit_project', pid=edit_project['PID']) if edit_project else url_for('add_or_edit_project') }}">
+      <label>Title:
+        <input type="text" name="title" required
+               value="{{ edit_project['TITLE'] if edit_project else '' }}">
+      </label><br><br>
+
+      <label>Start Date:
+        <input type="text" name="sdate" placeholder="YYYY-MM-DD" required
+               value="{{ edit_project['SDATE'] if edit_project else '' }}">
+      </label><br><br>
+
+      <label>End Date:
+        <input type="text" name="edate" placeholder="YYYY-MM-DD"
+               value="{{ edit_project['EDATE'] if edit_project else '' }}">
+      </label><br><br>
+
+      <label>Expected Duration:
+        <input type="number" name="eduration"
+               value="{{ edit_project['EDURATION'] if edit_project else '' }}">
+      </label><br><br>
+
+      <label>Status:
+        {% set st = edit_project['STATUS'] if edit_project else 'active' %}
+        <select name="status">
+          <option value="active"    {% if st=='active' %}selected{% endif %}>Active</option>
+          <option value="completed" {% if st=='completed' %}selected{% endif %}>Completed</option>
+          <option value="paused"    {% if st=='paused' %}selected{% endif %}>Paused</option>
+        </select>
+      </label><br><br>
+
+      <label>Leader:
+        <select name="leader_id">
+          {% for f in faculty %}
+            <option value="{{ f['MID'] }}"
+              {% if edit_project and edit_project['LEADER']==f['MID'] %}selected{% endif %}>
+              {{ f['NAME'] }} (MID {{ f['MID'] }})
+            </option>
+          {% endfor %}
+        </select>
+      </label><br><br>
+
+      <button class="btn primary" type="submit">Save Project</button>
+      <a class="btn outline" href="{{ url_for('projects') }}">Cancel</a>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>PID</th>
+          <th>Title</th>
+          <th>Start</th>
+          <th>End</th>
+          <th>Expected Duration</th>
+          <th>Status</th>
+          <th>Leader</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for p in projects %}
+        <tr>
+          <td>{{ p["PID"] }}</td>
+          <td>{{ p["TITLE"] }}</td>
+          <td>{{ p["SDATE"] }}</td>
+          <td>{{ p["EDATE"] or "-" }}</td>
+          <td>{{ p["EDURATION"] }}</td>
+          <td>{{ p["STATUS"] }}</td>
+          <td>{{ p["leader_name"] or p["LEADER"] }}</td>
+          <td>
+            <a class="btn secondary" href="{{ url_for('add_or_edit_project', pid=p['PID']) }}">Edit</a>
+            <form method="post"
+                  action="{{ url_for('delete_project', pid=p['PID']) }}"
+                  style="display:inline"
+                  onsubmit="return confirm('Delete this project?');">
+              <button class="btn outline" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

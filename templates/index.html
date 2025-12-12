@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <h1>Welcome to the Research Lab Manager</h1>
+  <p>
+    Use this dashboard to manage lab members, projects, equipment usage, grants,
+    and publications for your university research lab.
+  </p>
+  <div class="hero-actions">
+    <a class="btn primary" href="{{ url_for('members') }}">Manage Members & Projects</a>
+    <a class="btn secondary" href="{{ url_for('equipment') }}">View Equipment</a>
+    <a class="btn outline" href="{{ url_for('reports') }}">View Reports</a>
+  </div>
+</section>
+{% endblock %}

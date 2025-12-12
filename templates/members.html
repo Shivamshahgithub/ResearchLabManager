@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Lab Members</h2>
+
+<div class="card">
+  <div class="card-header">
+    <h3>All Members</h3>
+    <a class="btn primary" href="{{ url_for('add_or_edit_member') }}">Add Member</a>
+  </div>
+  <div class="card-body">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>MID</th>
+          <th>Name</th>
+          <th>Join Date</th>
+          <th>Type</th>
+          <th>Mentor</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for m in members %}
+        <tr>
+          <td>{{ m["MID"] }}</td>
+          <td>{{ m["NAME"] }}</td>
+          <td>{{ m["JOINDATE"] }}</td>
+          <td>{{ m["MTYPE"] }}</td>
+          <td>{{ m["mentor_name"] or "-" }}</td>
+          <td>
+            <a class="btn secondary" href="{{ url_for('add_or_edit_member', mid=m['MID']) }}">Edit</a>
+            <form method="post"
+                  action="{{ url_for('delete_member', mid=m['MID']) }}"
+                  style="display:inline"
+                  onsubmit="return confirm('Delete this member?');">
+              <button class="btn outline" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

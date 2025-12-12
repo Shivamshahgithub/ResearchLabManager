@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Equipment Usage</h2>
+
+<div class="card">
+  <div class="card-header">
+    <h3>Current & Past Usage</h3>
+  </div>
+  <div class="card-body">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>MID</th>
+          <th>Member Name</th>
+          <th>EID</th>
+          <th>Equipment</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in usage %}
+        <tr>
+          <td>{{ u["MID"] }}</td>
+          <td>{{ u["NAME"] }}</td>
+          <td>{{ u["EID"] }}</td>
+          <td>{{ u["ENAME"] }}</td>
+          <td>{{ u["SDATE"] }}</td>
+          <td>{{ u["EDATE"] or "-" }}</td>
+          <td>{{ u["PURPOSE"] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

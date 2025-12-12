@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Research Lab Manager</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Research Lab Manager</div>
+    <nav class="nav-links">
+      <a href="{{ url_for('index') }}"
+         class="{% if active_page == 'home' %}active{% endif %}">Home</a>
+      <a href="{{ url_for('members') }}"
+         class="{% if active_page == 'members' %}active{% endif %}">Members</a>
+      <a href="{{ url_for('projects') }}"
+         class="{% if active_page == 'projects' %}active{% endif %}">Projects</a>
+      <a href="{{ url_for('equipment') }}"
+         class="{% if active_page == 'equipment' %}active{% endif %}">Equipment</a>
+      <a href="{{ url_for('equipment_usage') }}"
+         class="{% if active_page == 'usage' %}active{% endif %}">Usage</a>
+      <a href="{{ url_for('mentorship') }}"
+         class="{% if active_page == 'mentorship' %}active{% endif %}">Mentorship</a>
+      <a href="{{ url_for('reports') }}"
+         class="{% if active_page == 'reports' %}active{% endif %}">Reports</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for category, msg in messages %}
+            <div class="flash {{ category }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    &copy; {{ today }} Research Lab Manager
+  </footer>
+</body>
+</html>

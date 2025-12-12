@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Mentorship Management</h2>
+
+<div class="card">
+  <div class="card-header">
+    <h3>Assign / Update Mentor</h3>
+  </div>
+  <div class="card-body">
+    <p class="small-text">
+      Rules:
+      <ul>
+        <li>A member can have at most <strong>one mentor</strong>.</li>
+        <li><strong>Students cannot mentor faculty members.</strong></li>
+        <li>No one can mentor themselves.</li>
+      </ul>
+    </p>
+
+    <form method="post">
+      <label>Mentor:
+        <select name="mentor_id" required>
+          {% for m in mentors %}
+            <option value="{{ m['MID'] }}">
+              {{ m['NAME'] }} (MID {{ m['MID'] }})
+            </option>
+          {% endfor %}
+        </select>
+      </label>
+      <br><br>
+
+      <label>Mentee:
+        <select name="mentee_id" required>
+          {% for m in mentees %}
+            <option value="{{ m['MID'] }}">
+              {{ m['NAME'] }} (MID {{ m['MID'] }})
+            </option>
+          {% endfor %}
+        </select>
+      </label>
+      <br><br>
+
+      <button type="submit" class="btn primary">Assign Mentor</button>
+      <a href="{{ url_for('members') }}" class="btn outline">Back to Members</a>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3>Current Mentorship Relations</h3>
+  </div>
+  <div class="card-body">
+    {% if pairs %}
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Mentor MID</th>
+            <th>Mentor Name</th>
+            <th>Mentee MID</th>
+            <th>Mentee Name</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in pairs %}
+          <tr>
+            <td>{{ p["mentor_id"] }}</td>
+            <td>{{ p["mentor_name"] }}</td>
+            <td>{{ p["mentee_id"] }}</td>
+            <td>{{ p["mentee_name"] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No mentorship pairs have been assigned yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

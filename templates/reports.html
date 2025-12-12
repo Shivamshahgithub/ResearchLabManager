@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>grants & Publication Reports</h2>
+
+<div class="grid-2">
+
+  <!-- 1. Top Author(s) -->
+  <div class="card">
+    <div class="card-header">
+      <h3>Top Author(s)</h3>
+    </div>
+    <div class="card-body">
+      {% if top_authors and top_authors|length > 0 %}
+        <ul>
+          {% for row in top_authors %}
+            <li>
+              <strong>{{ row["NAME"] }}</strong> — {{ row["pub_count"] }} publication(s)
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No publication data found.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- 2. Average Student Publications per Major -->
+  <div class="card">
+    <div class="card-header">
+      <h3>Average Student Publications per Major</h3>
+    </div>
+    <div class="card-body">
+      {% if avg_by_major and avg_by_major|length > 0 %}
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Major</th>
+              <th>Average Publications</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for row in avg_by_major %}
+            <tr>
+              <td>{{ row["MAJOR"] }}</td>
+              <td>{{ "%.2f"|format(row["avg_pubs"]) }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No student publication data found.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- 3. Projects funded & active in a period -->
+  <div class="card">
+    <div class="card-header">
+      <h3>Projects Funded & Active in Period</h3>
+    </div>
+    <div class="card-body">
+      <form method="post">
+        <input type="hidden" name="report_type" value="projects_period">
+        <label>grants ID:
+          <input type="number" name="gid">
+        </label>
+        <br>
+        <label>Start date:
+          <input type="text" name="start" placeholder="YYYY-MM-DD">
+        </label>
+        <label>End date:
+          <input type="text" name="end" placeholder="YYYY-MM-DD">
+        </label>
+        <button class="btn primary" type="submit">Run Query</button>
+      </form>
+
+      {% if projects_in_period is not none %}
+        {% if projects_in_period|length == 0 %}
+          <p style="margin-top:0.75rem;">No matching projects found.</p>
+        {% else %}
+          <ul style="margin-top:0.75rem;">
+            {% for p in projects_in_period %}
+              <li>
+                <strong>{{ p["TITLE"] }}</strong>
+                (ID {{ p["PID"] }}) —
+                Status: {{ p["STATUS"] }},
+                Start: {{ p["SDATE"] }},
+                End: {{ p["EDATE"] or "-" }}
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- 4. Top 3 prolific members for a grants -->
+  <div class="card">
+    <div class="card-header">
+      <h3>Top 3 Prolific Members for a grants</h3>
+    </div>
+    <div class="card-body">
+      <form method="post">
+        <input type="hidden" name="report_type" value="top3_grants">
+        <label>grants ID:
+          <input type="number" name="gid">
+        </label>
+        <button class="btn primary" type="submit">Run Query</button>
+      </form>
+
+      {% if top3_for_grants is not none %}
+        {% if top3_for_grants|length == 0 %}
+          <p style="margin-top:0.75rem;">No authors found for that grants.</p>
+        {% else %}
+          <ol style="margin-top:0.75rem;">
+          {% for row in top3_for_grants %}
+            <li>
+              <strong>{{ row["NAME"] }}</strong> — {{ row["pub_count"] }} publication(s)
+            </li>
+          {% endfor %}
+          </ol>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}
